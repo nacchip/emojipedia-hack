@@ -36,7 +36,6 @@ function normalizeName(str) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/\bsaint\b/g, 'st')
-    // Убираем точки между одиночными буквами: "u.s." -> "us"
     .replace(/\b([a-z])\.(?=[a-z]\b|\.)/g, '$1')
     .replace(/['’‘ʼ`"]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
@@ -44,7 +43,6 @@ function normalizeName(str) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Склеиваем последовательности одиночных букв ("u s" -> "us"), если они разделены пробелом
   cleaned = cleaned.replace(/\b([a-z])(?:\s+([a-z]))+\b/g, match => match.replace(/\s+/g, ''));
 
   return ALIASES[cleaned] || cleaned;
