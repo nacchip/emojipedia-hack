@@ -1,4 +1,4 @@
-> [!WARNING]
+> [!IMPORTANT]
 > **Примечание:** при написании кода использовалась нейросеть Gemini.
 
 # Guess the Flag (Emojipedia) — скрипты для автоматизации
@@ -509,3 +509,7 @@ checkAndClickRound();
 `pauseBot()` — приостановить выполнение без отключения наблюдателя.
 
 `stopBot()` — полностью остановить `MutationObserver` и фоновый таймер.
+
+---
+
+> made with love by [@nacchip](https://t.me/nacchip)
