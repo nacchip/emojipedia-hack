@@ -4,7 +4,7 @@
 
   let isRunning = false;
   let lastClickedRoundKey = '';
-  let endGameState = 'IDLE'; // IDLE | ENTERING_OTP | WAITING_SAVE | WAITING_PLAY_AGAIN
+  let endGameState = 'IDLE';
   let stateEnteredAt = 0;
 
   function log(...args) {
