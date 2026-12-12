@@ -1,26 +1,26 @@
 > [!IMPORTANT]
-> **Примечание:** при написании кода использовалась нейросеть Gemini.
+> **Note:** Gemini AI was used when writing the code.
 
-# Guess the Flag (Emojipedia) — скрипты для автоматизации
+# Guess the Flag (Emojipedia) — Automation Scripts
 
-Набор скриптов для автоматического прохождения викторины **Guess the Flag** на сайте Emojipedia через консоль браузера. Логика отслеживает изменения в DOM, считывает название страны из имени файла флага, приводит текст кнопок к единому виду и выбирает нужный вариант.
+A set of scripts to automatically complete the **Guess the Flag** quiz on Emojipedia via the browser console. The logic tracks DOM changes, extracts the country name from the flag image filename, normalizes button text, and selects the matching option.
 
-Оба варианта также лежат в корне репозитория отдельными файлами: `hack.js` (обычный режим) и `loop_hack.js` (цикличный режим).
+Both versions are also available as standalone files in the repository root: `hack.js` (standard mode) and `loop_hack.js` (loop mode).
 
-## Порядок запуска
+## How to Run
 
-1. Откройте страницу игры [**Guess the Flag**](https://emojipedia.org/emoji-playground/guess-the-flag/) в браузере.
-2. Откройте инструменты разработчика (`F12` или `Ctrl+Shift+J` / `Cmd+Option+J`) и перейдите на вкладку **Console**.
-3. Скопируйте код из нужного раздела ниже (или из файлов `hack.js` / `loop_hack.js`), вставьте в консоль и нажмите `Enter`.
+1. Open the [**Guess the Flag**](https://emojipedia.org/emoji-playground/guess-the-flag/) game page in your browser.
+2. Open Developer Tools (`F12` or `Ctrl+Shift+J` / `Cmd+Option+J`) and switch to the **Console** tab.
+3. Copy the code from the desired section below (or from `hack.js` / `loop_hack.js`), paste it into the console, and press `Enter`.
 
 ---
 
-## Обычный режим ([`hack.js`](https://github.com/nacchip/emojipedia-hack/blob/main/hack.js))
+## Standard Mode ([`hack.js`](https://github.com/nacchip/emojipedia-hack/blob/main/hack.js))
 
-Сразу после вставки в консоль автоматически отвечает во всех раундах текущей игры.
+Automatically answers all rounds in the current game immediately after being pasted into the console.
 
 <details>
-<summary>Показать код</summary>
+<summary>Show code</summary>
 
 ```javascript
 let lastClickedRoundKey = '';
@@ -185,12 +185,12 @@ checkAndClickRound();
 
 ---
 
-## Цикличный режим ([`loop_hack.js`](https://github.com/nacchip/emojipedia-hack/blob/main/loop_hack.js))
+## Loop Mode ([`loop_hack.js`](https://github.com/nacchip/emojipedia-hack/blob/main/loop_hack.js))
 
-После вставки в консоль ждёт ручного запуска через `startBot()`. Проходит игру до конца, вписывает никнейм в таблицу лидеров (по умолчанию `SUA`, можно поменять в константе `NICKNAME`), нажимает `Save`, затем `Play again` и перезапускает цикл.
+Waits for manual startup via `startBot()` after being pasted into the console. Completes the entire game, enters a nickname for the leaderboard (defaults to `SUA`, configurable via the `NICKNAME` constant), clicks `Save`, then `Play again`, and repeats the loop.
 
 <details>
-<summary>Показать код</summary>
+<summary>Show code</summary>
 
 ```javascript
 (() => {
@@ -502,13 +502,13 @@ checkAndClickRound();
 
 ---
 
-## Команды управления (для цикличного режима)
+## Control Commands (for Loop Mode)
 
-`startBot()` — запустить или возобновить работу скрипта с текущего экрана.
+`startBot()` — start or resume the script from the current screen.
 
-`pauseBot()` — приостановить выполнение без отключения наблюдателя.
+`pauseBot()` — pause execution without disconnecting the observer.
 
-`stopBot()` — полностью остановить `MutationObserver` и фоновый таймер.
+`stopBot()` — completely stop the `MutationObserver` and background timer.
 
 ---
 
