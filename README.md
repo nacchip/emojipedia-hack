@@ -268,7 +268,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
 
   function triggerButtonClick(btn, label = '') {
     if (!btn) return false;
-    log(`Клик по кнопке${label ? ` [${label}]` : ''}:`, btn.textContent.trim());
+    log(`Clicking button${label ? ` [${label}]` : ''}:`, btn.textContent.trim());
     btn.focus();
     btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
     btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
@@ -352,7 +352,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
     if (roundKey === lastClickedRoundKey) return;
 
     if (endGameState !== 'IDLE') {
-      log('Обнаружен активный раунд, сброс финального состояния');
+      log('Active round detected, resetting end-game state');
       endGameState = 'IDLE';
     }
 
@@ -361,7 +361,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
 
     if (matchedBtn && !matchedBtn.disabled) {
       lastClickedRoundKey = roundKey;
-      log(`Раунд: ${rawCountry} -> "${matchedBtn.textContent.trim()}"`);
+      log(`Round: ${rawCountry} -> "${matchedBtn.textContent.trim()}"`);
       setTimeout(() => triggerButtonClick(matchedBtn, 'OPTION'), 20);
     }
   }
@@ -372,7 +372,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
     const playAgainBtn = findButtonByText('Play again');
 
     if (endGameState !== 'IDLE' && Date.now() - stateEnteredAt > 4000) {
-      log(`Таймаут состояния ${endGameState}, сброс в IDLE`);
+      log(`State ${endGameState} timed out, resetting to IDLE`);
       endGameState = 'IDLE';
     }
 
@@ -381,7 +381,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
       if (currentVal !== NICKNAME) {
         endGameState = 'ENTERING_OTP';
         stateEnteredAt = Date.now();
-        log('Найдены OTP-инпуты, начинаю ввод:', NICKNAME);
+        log('Found OTP inputs, starting entry:', NICKNAME);
 
         NICKNAME.split('').forEach((char, idx) => {
           setTimeout(() => {
@@ -389,12 +389,12 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
             const inputsNow = [...document.querySelectorAll('input[class*="InputOTP_input-otp"]')];
             if (inputsNow[idx]) {
               setReactInputValue(inputsNow[idx], char);
-              log(`Введён символ [${idx + 1}/3]: "${char}"`);
+              log(`Entered char [${idx + 1}/3]: "${char}"`);
             }
             if (idx === NICKNAME.length - 1) {
               endGameState = 'WAITING_SAVE';
               stateEnteredAt = Date.now();
-              log('Ввод завершён, жду разблокировки Save');
+              log('Entry complete, waiting for Save button to enable');
             }
           }, idx * 70);
         });
@@ -410,7 +410,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
         triggerButtonClick(saveBtn, 'SAVE');
         endGameState = 'WAITING_PLAY_AGAIN';
         stateEnteredAt = Date.now();
-        log('Save нажата, жду появления Play again');
+        log('Save clicked, waiting for Play again button');
       } else if (!saveBtn && playAgainBtn) {
         endGameState = 'WAITING_PLAY_AGAIN';
         stateEnteredAt = Date.now();
@@ -426,7 +426,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
       if (endGameState === 'IDLE') {
         endGameState = 'WAITING_PLAY_AGAIN';
         stateEnteredAt = Date.now();
-        log('Обнаружена Play again без OTP, жду 250 мс перед перезапуском...');
+        log('Play again detected without OTP, waiting 250 ms before restarting...');
         setTimeout(() => {
           if (!isRunning) return;
           const otpCheck = document.querySelectorAll('input[class*="InputOTP_input-otp"]').length;
@@ -445,7 +445,7 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
       lastClickedRoundKey = '';
       triggerButtonClick(playAgainBtn, 'PLAY_AGAIN');
       endGameState = 'IDLE';
-      log('Игра перезапущена');
+      log('Game restarted');
     }
   }
 
@@ -478,23 +478,23 @@ Waits for manual startup via `startBot()` after being pasted into the console. C
     isRunning = true;
     lastClickedRoundKey = '';
     endGameState = 'IDLE';
-    log('ЗАПУЩЕН. Работаю с текущего экрана...');
+    log('STARTED. Running from current screen...');
     tick();
   };
 
   window.pauseBot = () => {
     isRunning = false;
-    log('НА ПАУЗЕ. Вызови startBot(), чтобы продолжить.');
+    log('PAUSED. Call startBot() to resume.');
   };
 
   window.stopBot = () => {
     isRunning = false;
     observer.disconnect();
     clearInterval(fallbackTimer);
-    log('ПОЛНОСТЬЮ ОСТАНОВЛЕН.');
+    log('COMPLETELY STOPPED.');
   };
 
-  log('Загружен и ждёт подтверждения. Подготовь игру и напиши в консоли: startBot()');
+  log('Loaded and waiting for confirmation. Set up the game and run in console: startBot()');
 })();
 ```
 
